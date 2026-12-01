@@ -5,7 +5,9 @@ header: True
 permalink: /about/
 ---
 
-I'm a Senior Software Engineer at Amazon, working at the intersection of sustainability and large-scale systems engineering. I help build the technical backbone that powers Amazon's [environmental reporting](https://sustainability.aboutamazon.com/reports) and long-term Climate Pledge commitments, turning sustainability science into reliable, operational, and scalable software.
+I'm a Senior Software Engineer at Amazon, where I spend my days helping robots learn new skills. As tech lead in the Industrial Robotics Group, I lead engineering for a robotics foundation model, which means anything from wrangling petabytes of robot data, to keeping nearly two thousand GPUs busy, to arguing with benchmarks about what "better" even means.
+
+Before robots, I spent three and a half years on sustainability, building the carbon-accounting platform behind Amazon's [environmental reporting](https://sustainability.aboutamazon.com/reports) and Climate Pledge commitments: software that has to be right, because regulators read the output. Along the way I learned to love versioned data, lineage, and migrations nobody notices.
 
 I work across distributed systems, large-scale data platforms, and AI workflows, with a focus on designing foundations that last and tools that make teams faster. I'm at my best parachuting into ambiguous problem spaces, diving deep, and shipping high-leverage solutions. I'm a strong believer in clean abstractions, thoughtful designs, and engineering that balances correctness with pragmatism.
 
