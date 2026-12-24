@@ -11,29 +11,60 @@ tags:
 - OAuth
 ---
 
-*A follow-up to [last week's post](/2026/04/18/when-one-claude-subscription-isnt-enough.html) on rotating two Claude accounts. The switcher worked through the first day, then both credentials were dead by morning. Fixing it once was easy. Fixing it properly took the rest of the week, and most of that week was me letting the wrong loop keep running.*
+Vibe coding has dramatically shortened the distance between an idea and a working tool. I can describe a feature to Claude, try it, and move on to the next idea. My [Claude account switcher](/2026/04/18/when-one-claude-subscription-isnt-enough.html) grew out of that momentum. It worked on the first day and broke the next morning.
 
-## The wrong loop
+When it broke, I wanted to see how far I could get by testing Claude’s fixes and feeding back the results before I had to dig into the implementation myself. But we were now working with only partial information about a system we didn’t control. I couldn’t tell whether we were missing a crucial detail or I was pushing Claude Opus 4.7 past what it could figure out. There was always another plausible change to try, and I spent much of the following week trying them while the code grew around a problem we still didn’t fully understand.
 
-I tapped switch the next morning and got `invalid_grant` from the refresh endpoint. Both accounts. No changes on my end, no re-login, no upgrades. Just dead.
+The switcher lived in AI Traffic Control, my dashboard for tracking usage across accounts. I could tap **Switch** and carry on working with my other Claude subscription. Now both accounts returned `invalid_grant` when the dashboard tried to renew their credentials.
 
-I knew vaguely why this happens. Claude OAuth refresh tokens are single-use; they rotate on every refresh. Any other `claude` process (an MCP server, an IDE extension, a tmux pane I forgot about) that touches the Keychain while account B is active will rotate B's RT past the copy I have on disk. Switch back to B later and I'm installing a tombstone.
+<div class="center">
+  <img src="/img/claude-switch-card.jpeg" alt="Claude account card in AI Traffic Control showing the active primary account, remaining quota, and Switch button" width="688" height="185" />
+  <p><em>The account switcher I’d added to AI Traffic Control, showing the active Claude account and its remaining quota.</em></p>
+</div>
 
-The right fix is straightforward: keep the on-disk snapshot in lockstep with the Keychain that Claude keeps updating. The wrong fix, which I spent four days on, is everything else.
+Understanding what followed requires two pieces of OAuth vocabulary. An **access token** authenticates requests. It expires, so a **refresh token** lets the application obtain a replacement without asking me to log in again. A successful renewal can also replace the refresh token, which means any saved copy needs to stay current.
 
-## How vibe coding builds a cliff
+On my Mac, Claude Code kept those credentials in the Keychain. My switcher saved a copy for each account and installed the selected account’s credentials into that entry.
 
-I was vibe coding this with Claude. Each time the failure recurred, the next iteration shipped another sentry. A pre-swap identity check. A reactive refresh on `401`/`403`. Per-lineage cooldowns when `429`s started showing up. A per-alias refresh budget. An auto-quarantine when three lineages `429`'d in a window. A "needs recovery" badge on the profile card. A `cooldowns` CLI subcommand to list quarantines. A `clear-quarantine` command to override them.
+That introduced a synchronization problem. Claude Code could renew an account’s credentials while it was active, leaving my saved copy behind. Switching back later could restore a refresh token that had already been used and replaced.
 
-To sharpen the iterations I fed the agent the reverse-engineered Claude Code mirror at [`yasasbanukaofficial/claude-code`](https://github.com/yasasbanukaofficial/claude-code), so it could compare upstream's OAuth client to mine line by line. Now the loop produced *better* harnesses. The diff between my refresh call and upstream's grew a list of small corrections (wrong endpoint host, wrong refresh skew, missing `scope` field), each of which the agent shipped, and each of which made the system more elaborate without making the failures stop.
+Keeping those copies current was an essential part of the job. I also took on another responsibility: having the dashboard renew credentials itself before switching accounts.
 
-By day three the dashboard had grown about a thousand lines of guardrail code, the defenses doc had four named failure modes and a Phase 3 quarantine flowchart, and the switch was still failing.
+That second responsibility consumed most of the following week.
 
-## Diving in
+## A thousand lines later
 
-I took the agent off it and went looking myself. The log pattern was always the same: fresh login worked, the next few hours of switching worked, then `429 rate_limit_error` from the refresh endpoint, persistent, on every lineage, no `Retry-After` header, only ever from my code path. Claude Code's own background refreshes never tripped it.
+I was vibe coding this with Claude. Each failure prompted another check or recovery path. We verified that saved credentials belonged to the expected account. If an account check rejected an access token, we tried renewing it.
 
-So I formed a hypothesis: the edge wasn't rate-limiting the token, it was rate-limiting the *caller*. Same token, same body, same endpoint, request envelope changed:
+Then those renewal requests started returning `429`: “Too Many Requests.”
+
+We added a cooldown. When even a newly issued refresh token received a `429`, we suspected that the restriction applied to the whole account. We thought further attempts might prolong it, so the safeguards grew:
+
+- **Per-lineage cooldowns:** wait ten minutes before trying the same refresh token again.
+- **Per-alias refresh budgets:** allow at most six refresh attempts per saved account in 24 hours.
+- **Auto-quarantine:** stop trying an account for 24 hours after three different refresh tokens received rate-limit errors.
+
+These were limits we chose. We hadn’t established Anthropic’s actual threshold or whether another attempt extended a restriction.
+
+I was running the switcher, trying the changes, and bringing the results back to Claude. As the failures continued, Claude moved through a succession of theories: stale credentials, too many refresh attempts, an account-wide restriction. I kept testing what it proposed. Each theory gave us another change to make, but we were still missing an explanation that accounted for the whole pattern.
+
+The safeguards also complicated the evidence. After a real rejection, my code could block the next attempt locally and label that refusal `429` too. A subsequent rate-limit error could mean our own waiting period was still running, with no new request having reached Anthropic.
+
+By then, the switcher had accumulated checks, budgets, cooldowns, recovery indicators, and documentation explaining why they should prevent another failure. Switching still broke.
+
+## Why it worked for a few hours
+
+Fresh login reliably bought me several hours of working switches. I had been treating that as evidence that the whole flow worked.
+
+But switching usually didn’t require renewal during those hours. The dashboard could reuse the access token issued at login. As it approached expiry—or an account check rejected it—the dashboard tried to obtain a replacement. Those were the requests receiving `429`s.
+
+An early renewal could even fail while the existing access token still worked, allowing the switch to succeed. Once that token expired, the failed renewal blocked switching.
+
+That explained the delay without establishing that hours of switching had exhausted some allowance.
+
+Claude Code could renew credentials successfully, while my dashboard’s requests failed. I started comparing how the two clients sent their requests.
+
+I tried adding Claude Code’s `User-Agent` and `Accept` headers to my request, leaving the refresh token, body, and endpoint unchanged:
 
 ```
 $ curl -H 'Content-Type: application/json' \
@@ -42,44 +73,40 @@ HTTP/2 429
 {"error": "rate_limit_error", ...}
 
 $ curl -H 'Content-Type: application/json' \
-       -H 'Accept: application/json, text/plain, */*' \
        -H 'User-Agent: axios/1.7.7' \
+       -H 'Accept: application/json, text/plain, */*' \
        -d "$BODY" https://platform.claude.com/v1/oauth/token
 HTTP/2 200
 {"access_token": "...", ...}
 ```
 
-Two header lines of difference, `429` to `200`. Anthropic's edge fingerprints OAuth requests by client; bare `curl/*` gets bucketed as untrusted. I shipped the spoof and called it done.
+At that point, the `429` looked like a red herring. I suspected the request was failing some kind of client validation on Claude’s end, and adding both headers got it accepted. I shipped the change.
 
-## The 200 was a lie
+Later, Claude Code showed an account’s usage at 100% even though I hadn’t been using it. Logging in again through Claude Code returned the reading to 0%. I interpreted this as special treatment of tokens issued through my client, but I had no direct evidence of an “untrusted bucket” or its accounting rules. What I had established was that getting a successful token response hadn’t made the overall workflow reliable.
 
-It held for almost a day. Then I switched back to an account I hadn't touched since morning, opened Claude Code, and saw my 5-hour quota at 100%. I'd been on the other account all day. `claude /usage` confirmed it. I logged out and back in through Claude Code itself; the meter immediately reset to 0%.
+## Giving the switcher a smaller job
 
-The `200` was technically correct: real token, valid JSON, parsed without complaint. But the bucket Anthropic put it in was tagged untrusted, and the meter Claude Code read for that account was the untrusted-bucket meter, pinned at the cap. The `429` had been the cheaper signal that the edge didn't recognize my client. The maxed-out quota was the more expensive signal. Both were saying the same thing: minting tokens from outside the allowlisted client doesn't actually work.
+Eventually, I removed the dashboard’s refresh calls.
 
-## Don't refresh at all
+An inactive account didn’t need a continuously valid access token. It needed a valid refresh token available when I used it again.
 
-The only reason my dashboard ever called the refresh endpoint was to pre-validate a dormant profile's tokens before installing them. If I just install the dormant tokens as-is and let Claude Code refresh on its first API call, the whole class of problem disappears. The refresh endpoint is not the dashboard's to call.
-
-So the dashboard stopped calling it. The pre-swap identity check is now best-effort: try `/api/oauth/account` with whatever access token is in the blob, use the live response if the AT is fresh enough, and fall back to the byte-level email embedded in the blob plus the cached account UUID pin if it returns `401`/`403`. Either way the swap completes, Claude Code refreshes through its own allowlisted path on first use, and the credential lands in a clean attribution bucket.
-
-The other half of the fix was the piece I should have been investing in all week: a continuous mirror of the active Keychain entry to the on-disk `.cred`, gated by an identity check, running on every usage poll. With that running, the dormant `.cred` is always close to whatever Claude Code most recently rotated into the Keychain, and the switch is just a hot exchange of bytes.
+While account A was active, Claude Code handled its renewals. The dashboard copied the updated credentials back to A’s saved file and captured the latest available credentials before switching away. Selecting B installed B’s saved credentials into the Keychain. B was now active, so Claude Code could renew B’s access token when needed.
 
 <div class="center">
-  <img src="/img/claude-credential-hot-swap-diagram.png" alt="Four-stage diagram of credential hot-swapping: Normal Operation (sync-daemon mirroring Keychain to disk), Capture Latest Tokens (freezing outgoing profile), Select New Profile (target ready to swap), Confirm Swap (new profile in Keychain, Claude Code observes no discontinuity)" />
-  <p><em>Stage 1: Normal operation with sync-daemon continuously mirroring the active Keychain credential to disk. Stage 2: On <code>use secondary</code>, capture the latest tokens from the current Keychain entry to the outgoing profile's <code>.cred</code>. Stage 3: Select the new profile and prepare to swap. Stage 4: Install the new profile into the Keychain; Claude Code reads the fresh credential on its next API call with no discontinuity.</em></p>
+  <img src="/img/claude-credential-hot-swap-diagram.png" alt="Four-stage credential-switching flow: mirror active credentials, save the outgoing account, select another profile, and install its credentials in the Keychain" />
+  <p><em>The switcher saves the outgoing account’s latest credentials and installs the selected account’s saved credentials. Claude Code handles renewal once that account is active.</em></p>
 </div>
 
-Removing the refresh call took about sixteen hundred lines out of the repo: the refresh function and its retry choreography, per-lineage cooldowns, per-alias quarantines, the "needs recovery" UI badge, the `cooldowns` and `clear-quarantine` CLI subcommands, and the runbook docs that all of it required. Every line was a defense against a class of failure the dashboard no longer creates.
+This depended on preserving a valid refresh token. If that token had expired or become invalid, another login was still necessary.
+
+The change removed roughly sixteen hundred lines across implementation, tests, and documentation. The dashboard no longer needed budgets and quarantines for refresh requests it no longer made.
 
 ## What I take away
 
-When a misbehaving system is one you're building with an agent that's eager to add layers, the instinct is to keep adding layers. Each layer fixes a specific log line. None of them fix the misframing.
+I kept asking Claude to fix what I’d just seen, then running the switcher to see what happened next. After enough iterations, that became a kind of whack-a-mole. Each small fix made sense in isolation, so I kept going for quite a while before concluding that the overall approach deserved another look.
 
-The misframing here was easy to miss because the agent was so productive inside it. The first refresh call had to happen on my side because the switcher needed to "validate" a dormant credential. From that one premise the agent extruded a whole runbook: cooldowns to handle the `429`s, budgets to handle the cooldowns, quarantines to handle the budgets, recovery commands to handle the quarantines. Every iteration shipped, every iteration was internally consistent, every iteration made the failure mode harder to see.
+That was where I needed to slow down and work out what we actually knew. Comparing the requests myself gave me something concrete to test. It also made room for a question I’d been skipping: whether the dashboard needed to perform those refreshes in the first place.
 
-The actual fix was to delete the premise. Once I stopped calling that endpoint, the rest fell out of the codebase by itself.
+We’d built around guesses about token limits, account restrictions, and retry penalties. I still couldn’t explain every response from Anthropic, but we could pare things down to the simplest problem we could solve: preserve each account’s latest credentials and let Claude Code handle renewal.
 
-A `200` is a guarantee that the surface contract was met. It is not a guarantee the resulting state is healthy. The honest fix wasn't a better spoof; it was admitting I shouldn't have been calling that endpoint at all.
-
-I said in last week's post that I'd rather own a switchboard than pay for a bigger meter. A switchboard only helps if I don't get my wires crossed. It turns out keeping the wires uncrossed isn't even a wiring job; it's a discipline about which wires are actually mine to touch.
+The frontier keeps moving, but it’s still jagged. A model that handles most of the work can still get stuck somewhere unexpected. Knowing when to dig deeper is part of working with these models.
