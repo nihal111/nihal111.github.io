@@ -2,7 +2,9 @@
 layout: post
 title: "Making Inference Faster"
 date: 2026-12-26
-permalink: /drafts/making-inference-faster/
+permalink: /2026/12/26/making-inference-faster.html
+redirect_from:
+  - /drafts/making-inference-faster/
 inference_diagrams: true
 comments: true
 tags:
