@@ -1,0 +1,21 @@
+{% assign comparison = site.data.inference_results[include.group] %}
+<table class="inference-results inference-comparison" aria-label="{{ comparison.label | escape }}">
+  <thead>
+    <tr>
+      <th scope="col">Change</th>
+      <th scope="col">Before<small>pages/min</small></th>
+      <th scope="col">After<small>pages/min</small></th>
+      <th scope="col">Gain<small>vs. control</small></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in comparison.rows %}
+    <tr>
+      <th scope="row">{{ row.label | escape }}<small>{{ row.detail | escape }}</small></th>
+      <td class="result-control">{{ row.before }}</td>
+      <td class="result-throughput">{{ row.after }}</td>
+      <td class="result-gain"><span class="inference-gain{% if row.direction == 'down' %} is-negative{% endif %}">{% if row.direction == 'down' %}↓{% else %}↑{% endif %} {{ row.percent }}%</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

@@ -1,0 +1,111 @@
+<!-- Adapted from https://nihal111.github.io/pdf-ocr-inference/#/doc/results/summary -->
+<figure class="change-sketch" aria-label="One 128-row tile compared with Two 32-row tiles">
+<div class="change-comparison">
+<section class="change-lane">
+<header>
+<small>Before</small>
+<h4>One 128-row tile</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Example decode input</strong>
+<small>40 token rows</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-tile-group">
+<div class="change-tile">
+<strong>128 rows</strong>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>40 active positions</strong>
+<small>88 tile positions are masked</small>
+</div>
+</div>
+</section>
+<section class="change-lane after">
+<header>
+<small>After</small>
+<h4>Two 32-row tiles</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>The same decode input</strong>
+<small>40 token rows</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-tile-group">
+<div class="change-tile">
+<strong>32 rows</strong>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+</div>
+<div class="change-tile">
+<strong>32 rows</strong>
+<span class="active">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>40 active positions</strong>
+<small>24 tile positions are masked</small>
+</div>
+</div>
+</section>
+</div>
+<figcaption>Each stripe represents eight rows. Colored rows are active; gray rows are masked.</figcaption>
+</figure>

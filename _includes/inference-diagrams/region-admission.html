@@ -1,0 +1,154 @@
+<!-- Adapted from https://nihal111.github.io/pdf-ocr-inference/#/doc/results/summary -->
+<figure class="change-sketch" aria-label="Assign a GPU before it is ready compared with Assign when a GPU has capacity">
+<div class="change-comparison">
+<section class="change-lane">
+<header>
+<small>Before</small>
+<h4>Assign a GPU before it is ready</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Fixed destination</strong>
+<small>A new region needs a recognition slot</small>
+<div class="change-chips">
+<span class="change-chip ">Region A</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-gpus admission">
+<div class="change-gpu">
+<strong>GPU 0</strong>
+<small>All 8 slots occupied</small>
+<div class="change-blocks" role="img" aria-label="GPU 0 full">
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+</div>
+<div class="change-chips">
+<span class="change-chip waiting">A waits</span>
+</div>
+</div>
+<div class="change-gpu ">
+<strong>GPU 1</strong>
+<small>A slot is available</small>
+<div class="change-blocks" role="img" aria-label="GPU 1 has capacity">
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+</div>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Wait for the preselected GPU</strong>
+<small>Even while another GPU has room</small>
+</div>
+</div>
+</section>
+<section class="change-lane after">
+<header>
+<small>After</small>
+<h4>Assign when a GPU has capacity</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Shared queue</strong>
+<small>A new region needs a recognition slot</small>
+<div class="change-chips">
+<span class="change-chip ">Region A</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-gpus admission">
+<div class="change-gpu">
+<strong>GPU 0</strong>
+<small>All 8 slots occupied</small>
+<div class="change-blocks" role="img" aria-label="GPU 0 full">
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+</div>
+</div>
+<div class="change-gpu active">
+<strong>GPU 1</strong>
+<small>A slot is available</small>
+<div class="change-blocks" role="img" aria-label="GPU 1 has capacity">
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="">
+</span>
+</div>
+<div class="change-chips">
+<span class="change-chip active">A starts here</span>
+</div>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Choose the GPU when capacity opens</strong>
+<small>Keep work moving without a fixed destination</small>
+</div>
+</div>
+</section>
+</div>
+<figcaption>Two of the four GPUs shown; eight slots per GPU.</figcaption>
+</figure>

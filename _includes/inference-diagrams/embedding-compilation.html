@@ -1,0 +1,81 @@
+<!-- Adapted from https://nihal111.github.io/pdf-ocr-inference/#/doc/results/summary -->
+<figure class="change-sketch" aria-label="Dispatch operations separately compared with Reuse a compiled execution plan">
+<div class="change-comparison">
+<section class="change-lane">
+<header>
+<small>Before</small>
+<h4>Dispatch operations separately</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Text chunks</strong>
+<small>Each call needs embedding inference</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Ordinary execution</strong>
+<small>Launch successive GPU operations</small>
+<div class="change-chips">
+<span class="change-chip ">Operation</span>
+<span class="change-chip ">Operation</span>
+<span class="change-chip ">Operation</span>
+<span class="change-chip ">Operation</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node model">
+<strong>GPU work</strong>
+<small>Many separate launches</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Embedding vectors</strong>
+<small>Return in chunk order</small>
+</div>
+</div>
+</section>
+<section class="change-lane after">
+<header>
+<small>After</small>
+<h4>Reuse a compiled execution plan</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Text chunks</strong>
+<small>Every call still computes fresh vectors</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Compiled execution</strong>
+<small>Combine compatible operations</small>
+<div class="change-chips">
+<span class="change-chip active">Combined operations</span>
+<span class="change-chip active">Other operations</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node model">
+<strong>GPU work</strong>
+<small>Fewer launches after compilation</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Embedding vectors</strong>
+<small>Return in the same chunk order</small>
+</div>
+</div>
+</section>
+</div>
+</figure>

@@ -1,0 +1,79 @@
+<!-- Adapted from https://nihal111.github.io/pdf-ocr-inference/#/doc/results/summary -->
+<figure class="change-sketch" aria-label="One region at a time compared with Four regions together">
+<div class="change-comparison">
+<section class="change-lane">
+<header>
+<small>Baseline</small>
+<h4>One region at a time</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Regions from one page</strong>
+<small>Separate image crops</small>
+<div class="change-chips">
+<span class="change-chip ">A</span>
+<span class="change-chip ">B</span>
+<span class="change-chip ">C</span>
+<span class="change-chip ">D</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node model">
+<strong>OCR model · one GPU</strong>
+<small>Advance one transcription</small>
+<div class="change-chips">
+<span class="change-chip active">A</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Then read the next region</strong>
+<small>B, C and D wait for their turn</small>
+</div>
+</div>
+</section>
+<section class="change-lane after">
+<header>
+<small>After step 1</small>
+<h4>Four regions together</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>The same page regions</strong>
+<small>Same image crops</small>
+<div class="change-chips">
+<span class="change-chip ">A</span>
+<span class="change-chip ">B</span>
+<span class="change-chip ">C</span>
+<span class="change-chip ">D</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node model">
+<strong>OCR model · one GPU</strong>
+<small>Advance four transcriptions together</small>
+<div class="change-chips">
+<span class="change-chip active">A</span>
+<span class="change-chip active">B</span>
+<span class="change-chip active">C</span>
+<span class="change-chip active">D</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Collect region text</strong>
+<small>Restore original reading order</small>
+</div>
+</div>
+</section>
+</div>
+<figcaption>One GPU shown; the change applies to all four.</figcaption>
+</figure>

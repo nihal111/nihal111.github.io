@@ -1,0 +1,63 @@
+<!-- Adapted from https://nihal111.github.io/pdf-ocr-inference/#/doc/results/summary -->
+<figure class="change-sketch" aria-label="Submit at most 16, then wait compared with Submit up to 64 at once">
+<div class="change-comparison">
+<section class="change-lane">
+<header>
+<small>Before</small>
+<h4>Submit at most 16, then wait</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Client submission window</strong>
+<small>First group released</small>
+<div class="change-chips">
+<span class="change-chip active">16 regions ready</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node model">
+<strong>Recognition servers</strong>
+<small>Up to 4 active requests per GPU</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Wait for the group to finish</strong>
+<small>Then release the next group of regions</small>
+</div>
+</div>
+</section>
+<section class="change-lane after">
+<header>
+<small>After</small>
+<h4>Submit up to 64 at once</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Client submission window</strong>
+<small>A larger group is available</small>
+<div class="change-chips">
+<span class="change-chip active">Up to 64 regions ready</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node model">
+<strong>Recognition servers</strong>
+<small>Still up to 4 active requests per GPU</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Fill slots as requests finish</strong>
+<small>More pending work is already available</small>
+</div>
+</div>
+</section>
+</div>
+</figure>

@@ -1,0 +1,113 @@
+<!-- Adapted from https://nihal111.github.io/pdf-ocr-inference/#/doc/results/summary -->
+<figure class="change-sketch" aria-label="Embedding only on GPU 0 compared with An embedding model on each GPU">
+<div class="change-comparison">
+<section class="change-lane">
+<header>
+<small>Before</small>
+<h4>Embedding only on GPU 0</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Ordered text chunks</strong>
+<small>Example assignments</small>
+<div class="change-chips">
+<span class="change-chip ">A</span>
+<span class="change-chip ">B</span>
+<span class="change-chip ">C</span>
+<span class="change-chip ">D</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-gpus">
+<div class="change-gpu active">
+<strong>GPU 0</strong>
+<small>Embedding model</small>
+<div class="change-chips">
+<span class="change-chip ">A</span>
+<span class="change-chip ">B</span>
+<span class="change-chip ">C</span>
+<span class="change-chip ">D</span>
+</div>
+</div>
+<div class="change-gpu idle">
+<strong>GPU 1</strong>
+<small>No assigned work</small>
+<span class="change-idle">Idle in this stage</span>
+</div>
+<div class="change-gpu idle">
+<strong>GPU 2</strong>
+<small>No assigned work</small>
+<span class="change-idle">Idle in this stage</span>
+</div>
+<div class="change-gpu idle">
+<strong>GPU 3</strong>
+<small>No assigned work</small>
+<span class="change-idle">Idle in this stage</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Vectors for all chunks</strong>
+<small>GPU 0 does all embedding work</small>
+</div>
+</div>
+</section>
+<section class="change-lane after">
+<header>
+<small>After</small>
+<h4>An embedding model on each GPU</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Distribute chunks by token count</strong>
+<small>Balance current input lengths</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-gpus">
+<div class="change-gpu active">
+<strong>GPU 0</strong>
+<small>Embedding model</small>
+<div class="change-chips">
+<span class="change-chip ">A</span>
+</div>
+</div>
+<div class="change-gpu active">
+<strong>GPU 1</strong>
+<small>Embedding model</small>
+<div class="change-chips">
+<span class="change-chip ">B</span>
+</div>
+</div>
+<div class="change-gpu active">
+<strong>GPU 2</strong>
+<small>Embedding model</small>
+<div class="change-chips">
+<span class="change-chip ">C</span>
+</div>
+</div>
+<div class="change-gpu active">
+<strong>GPU 3</strong>
+<small>Embedding model</small>
+<div class="change-chips">
+<span class="change-chip ">D</span>
+</div>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Gather and reorder vectors</strong>
+<small>Return A, B, C, D in original chunk order</small>
+</div>
+</div>
+</section>
+</div>
+<figcaption>Chunks are balanced by token count, so GPUs may receive different numbers of chunks.</figcaption>
+</figure>

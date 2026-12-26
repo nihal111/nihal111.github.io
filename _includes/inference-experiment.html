@@ -1,0 +1,12 @@
+{% assign experiment = site.data.inference_experiments[include.id] %}
+<section class="inference-experiment" id="experiment-{{ include.id }}" aria-labelledby="experiment-title-{{ include.id }}" markdown="1">
+
+### {{ experiment.title | escape }}
+{: .inference-experiment-title #experiment-title-{{ include.id }}}
+
+  <div class="inference-experiment-body change-explanation">
+    <p>{{ experiment.explanation | escape }}</p>
+    {% unless include.diagram == false %}{% include {{ experiment.diagram }} %}{% endunless %}
+    {% if experiment.note != empty %}<p class="change-observation">{{ experiment.note | escape }}</p>{% endif %}
+  </div>
+</section>

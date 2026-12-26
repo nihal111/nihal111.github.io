@@ -1,0 +1,159 @@
+{
+  "scheduling": {
+    "label": "Scheduling changes",
+    "rows": [
+      {
+        "label": "Submission window",
+        "detail": "16 → 64 regions",
+        "before": "22.4",
+        "after": "23.4",
+        "percent": "4.5",
+        "direction": "up",
+        "source_run": "1c2845682cf96081e45c",
+        "source_variant": "region_window_64",
+        "control_run": "1c2845682cf96081e45c",
+        "control_variant": "embed_bf16_b16"
+      },
+      {
+        "label": "Page assignment",
+        "detail": "Shared page queue",
+        "before": "23.3",
+        "after": "24.8",
+        "percent": "6.3",
+        "direction": "up",
+        "source_run": "9333355f0563a600b5d8",
+        "source_variant": "combined_scheduling",
+        "control_run": "9333355f0563a600b5d8",
+        "control_variant": "region_window_64"
+      },
+      {
+        "label": "GPU concurrency",
+        "detail": "4 → 8 regions/GPU",
+        "before": "24.8",
+        "after": "26.2",
+        "percent": "5.7",
+        "direction": "up",
+        "source_run": "e618414568a8c437d78a",
+        "source_variant": "server_8_dynamic",
+        "control_run": "9333355f0563a600b5d8",
+        "control_variant": "combined_scheduling"
+      },
+      {
+        "label": "GPU dispatch",
+        "detail": "GPU with a free slot",
+        "before": "35.8",
+        "after": "36.2",
+        "percent": "1.0",
+        "direction": "up",
+        "source_run": "7a9c93660221ff8d0318",
+        "source_variant": "available_gpu_8",
+        "control_run": "7a9c93660221ff8d0318",
+        "control_variant": "eager_round_robin"
+      }
+    ]
+  },
+  "embeddings": {
+    "label": "Embedding changes",
+    "rows": [
+      {
+        "label": "Lower precision",
+        "detail": "BF16; batch 16",
+        "before": "19.9",
+        "after": "22.4",
+        "percent": "12.4",
+        "direction": "up",
+        "source_run": "2414bf81cf27a32c8c2b",
+        "source_variant": "embed_bf16_b16",
+        "control_run": "2414bf81cf27a32c8c2b",
+        "control_variant": "vllm_batch_4_all_gpus"
+      },
+      {
+        "label": "Compilation",
+        "detail": "Compile the forward pass",
+        "before": "26.1",
+        "after": "26.7",
+        "percent": "2.1",
+        "direction": "up",
+        "source_run": "09dd48268f7b40e92830",
+        "source_variant": "server_8_compiled_embeddings",
+        "control_run": "09dd48268f7b40e92830",
+        "control_variant": "server_8_eager_control"
+      },
+      {
+        "label": "GPU replicas",
+        "detail": "1 → 4 embedding GPUs",
+        "before": "43.9",
+        "after": "45.6",
+        "percent": "3.9",
+        "direction": "up",
+        "source_run": "901be5b3884c7556a3dd",
+        "source_variant": "embedding_four_gpus",
+        "control_run": "355fdb74652b8e0f18a0",
+        "control_variant": "embedding_single_gpu_control"
+      }
+    ]
+  },
+  "speculation": {
+    "label": "Speculative decoding",
+    "rows": [
+      {
+        "label": "Speculation",
+        "detail": "Four draft tokens",
+        "before": "26.7",
+        "after": "35.6",
+        "percent": "33.5",
+        "direction": "up",
+        "source_run": "654d9b217549709275f8",
+        "source_variant": "server_8_ngram_gpu_4",
+        "control_run": "09dd48268f7b40e92830",
+        "control_variant": "server_8_compiled_embeddings"
+      }
+    ]
+  },
+  "tiles": {
+    "label": "Decoder tile changes",
+    "rows": [
+      {
+        "label": "Conditional tiles",
+        "detail": "Only the final layer changed",
+        "before": "36.9",
+        "after": "36.5",
+        "percent": "1.2",
+        "direction": "down",
+        "source_run": "6ad4c84857697f2cd85f",
+        "source_variant": "decoder_tiles_16_32",
+        "control_run": "f541dac8cefb538a422c",
+        "control_variant": "decoder_tiles_control"
+      },
+      {
+        "label": "Fixed 32-row tiles",
+        "detail": "Applied throughout the decoder",
+        "before": "36.9",
+        "after": "43.7",
+        "percent": "18.4",
+        "direction": "up",
+        "source_run": "81ce12032be0a1d87ff4",
+        "source_variant": "decoder_tiles_fixed32",
+        "control_run": "f541dac8cefb538a422c",
+        "control_variant": "decoder_tiles_control"
+      }
+    ]
+  },
+  "rendering": {
+    "label": "Rendering inside OCR workers",
+    "rows": [
+      {
+        "label": "Render in workers",
+        "detail": "Overlap rendering and OCR",
+        "before": "45.4",
+        "after": "45.8",
+        "percent": "0.9",
+        "direction": "up",
+        "source_run": "40e811453ad54f72d35a",
+        "source_variant": "render_in_page_workers",
+        "control_run": "48bcf1f74ad36b6dc4b0",
+        "control_variant": "render_parent_control"
+      }
+    ]
+  }
+}

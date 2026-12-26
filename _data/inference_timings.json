@@ -1,0 +1,294 @@
+{
+  "baseline": {
+    "label": "Baseline processing time by stage",
+    "calls": 25,
+    "source_run": "d8a8a05ea1b9bc9e9268",
+    "source_variant": "vllm_batch_1",
+    "stages": [
+      {
+        "key": "ocr",
+        "label": "OCR",
+        "time": "17.69 s",
+        "percent": "89.9",
+        "path": "M 50 50 L 50.0000 1.0000 A 49 49 0 1 1 20.9190 10.5628 Z"
+      },
+      {
+        "key": "embed",
+        "label": "Embeddings",
+        "time": "1.89 s",
+        "percent": "9.6",
+        "path": "M 50 50 L 20.9190 10.5628 A 49 49 0 0 1 48.4841 1.0235 Z"
+      },
+      {
+        "key": "render",
+        "label": "Rendering",
+        "time": "0.073 s",
+        "percent": "0.4",
+        "path": "M 50 50 L 48.4841 1.0235 A 49 49 0 0 1 49.6278 1.0014 Z"
+      },
+      {
+        "key": "chunk",
+        "label": "Chunking",
+        "time": "0.024 s",
+        "percent": "0.1",
+        "path": "M 50 50 L 49.6278 1.0014 A 49 49 0 0 1 50.0000 1.0000 Z"
+      }
+    ],
+    "pdfs": 5,
+    "pages": 20,
+    "repeats_per_pdf": 5,
+    "mean_pdf_seconds": 19.683857706119305,
+    "collection_seconds": 98.41928853059653
+  },
+  "batching_shared": {
+    "label": "Processing time after batching and GPU distribution",
+    "calls": 25,
+    "source_run": "d8a8a05ea1b9bc9e9268",
+    "source_variant": "vllm_batch_4_all_gpus",
+    "stages": [
+      {
+        "key": "ocr",
+        "label": "OCR",
+        "time": "10.08 s",
+        "percent": "83.6",
+        "path": "M 50 50 L 50.0000 1.0000 A 49 49 0 1 1 7.9183 24.8977 Z"
+      },
+      {
+        "key": "embed",
+        "label": "Embeddings",
+        "time": "1.89 s",
+        "percent": "15.6",
+        "path": "M 50 50 L 7.9183 24.8977 A 49 49 0 0 1 47.5380 1.0619 Z"
+      },
+      {
+        "key": "render",
+        "label": "Rendering",
+        "time": "0.073 s",
+        "percent": "0.6",
+        "path": "M 50 50 L 47.5380 1.0619 A 49 49 0 0 1 49.4020 1.0036 Z"
+      },
+      {
+        "key": "chunk",
+        "label": "Chunking",
+        "time": "0.023 s",
+        "percent": "0.2",
+        "path": "M 50 50 L 49.4020 1.0036 A 49 49 0 0 1 50.0000 1.0000 Z"
+      }
+    ],
+    "pdfs": 5,
+    "pages": 20,
+    "repeats_per_pdf": 5,
+    "mean_pdf_seconds": 12.06860507116653,
+    "collection_seconds": 60.34302535583265
+  },
+  "scheduling": {
+    "label": "Processing time after available-GPU dispatch",
+    "calls": 25,
+    "source_run": "7a9c93660221ff8d0318",
+    "source_variant": "available_gpu_8",
+    "stages": [
+      {
+        "key": "ocr",
+        "label": "OCR",
+        "time": "6.19 s",
+        "percent": "93.4",
+        "path": "M 50 50 L 50.0000 1.0000 A 49 49 0 1 1 30.2479 5.1574 Z"
+      },
+      {
+        "key": "embed",
+        "label": "Embeddings",
+        "time": "0.333 s",
+        "percent": "5.0",
+        "path": "M 50 50 L 30.2479 5.1574 A 49 49 0 0 1 45.1352 1.2421 Z"
+      },
+      {
+        "key": "render",
+        "label": "Rendering",
+        "time": "0.081 s",
+        "percent": "1.2",
+        "path": "M 50 50 L 45.1352 1.2421 A 49 49 0 0 1 48.8874 1.0126 Z"
+      },
+      {
+        "key": "chunk",
+        "label": "Chunking",
+        "time": "0.024 s",
+        "percent": "0.4",
+        "path": "M 50 50 L 48.8874 1.0126 A 49 49 0 0 1 50.0000 1.0000 Z"
+      }
+    ],
+    "caption": "After available-GPU dispatch",
+    "pdfs": 5,
+    "pages": 20,
+    "repeats_per_pdf": 5,
+    "mean_pdf_seconds": 6.630743837892078,
+    "collection_seconds": 33.15371918946039
+  },
+  "embeddings": {
+    "label": "Processing time after four-GPU embeddings",
+    "calls": 25,
+    "source_run": "901be5b3884c7556a3dd",
+    "source_variant": "embedding_four_gpus",
+    "stages": [
+      {
+        "key": "ocr",
+        "label": "OCR",
+        "time": "5.03 s",
+        "percent": "95.7",
+        "path": "M 50 50 L 50.0000 1.0000 A 49 49 0 1 1 36.7778 2.8176 Z"
+      },
+      {
+        "key": "embed",
+        "label": "Embeddings",
+        "time": "0.124 s",
+        "percent": "2.4",
+        "path": "M 50 50 L 36.7778 2.8176 A 49 49 0 0 1 43.8680 1.3852 Z"
+      },
+      {
+        "key": "render",
+        "label": "Rendering",
+        "time": "0.081 s",
+        "percent": "1.5",
+        "path": "M 50 50 L 43.8680 1.3852 A 49 49 0 0 1 48.5889 1.0203 Z"
+      },
+      {
+        "key": "chunk",
+        "label": "Chunking",
+        "time": "0.024 s",
+        "percent": "0.5",
+        "path": "M 50 50 L 48.5889 1.0203 A 49 49 0 0 1 50.0000 1.0000 Z"
+      }
+    ],
+    "caption": "After four-GPU embeddings",
+    "pdfs": 5,
+    "pages": 20,
+    "repeats_per_pdf": 5,
+    "mean_pdf_seconds": 5.260067737433128,
+    "collection_seconds": 26.30033868716564
+  },
+  "speculation": {
+    "label": "Processing time after speculative decoding",
+    "calls": 25,
+    "source_run": "654d9b217549709275f8",
+    "source_variant": "server_8_ngram_gpu_4",
+    "stages": [
+      {
+        "key": "ocr",
+        "label": "OCR",
+        "time": "6.30 s",
+        "percent": "93.5",
+        "path": "M 50 50 L 50.0000 1.0000 A 49 49 0 1 1 30.6452 4.9845 Z"
+      },
+      {
+        "key": "embed",
+        "label": "Embeddings",
+        "time": "0.329 s",
+        "percent": "4.9",
+        "path": "M 50 50 L 30.6452 4.9845 A 49 49 0 0 1 45.1532 1.2403 Z"
+      },
+      {
+        "key": "render",
+        "label": "Rendering",
+        "time": "0.083 s",
+        "percent": "1.2",
+        "path": "M 50 50 L 45.1532 1.2403 A 49 49 0 0 1 48.9197 1.0119 Z"
+      },
+      {
+        "key": "chunk",
+        "label": "Chunking",
+        "time": "0.024 s",
+        "percent": "0.4",
+        "path": "M 50 50 L 48.9197 1.0119 A 49 49 0 0 1 50.0000 1.0000 Z"
+      }
+    ],
+    "caption": "After four-token speculation",
+    "pdfs": 5,
+    "pages": 20,
+    "repeats_per_pdf": 5,
+    "mean_pdf_seconds": 6.742121130991727,
+    "collection_seconds": 33.710605654958634
+  },
+  "tiles": {
+    "label": "Processing time after fixed decoder tiles",
+    "calls": 25,
+    "source_run": "81ce12032be0a1d87ff4",
+    "source_variant": "decoder_tiles_fixed32",
+    "stages": [
+      {
+        "key": "ocr",
+        "label": "OCR",
+        "time": "5.05 s",
+        "percent": "92.0",
+        "path": "M 50 50 L 50.0000 1.0000 A 49 49 0 1 1 26.5175 6.9934 Z"
+      },
+      {
+        "key": "embed",
+        "label": "Embeddings",
+        "time": "0.330 s",
+        "percent": "6.0",
+        "path": "M 50 50 L 26.5175 6.9934 A 49 49 0 0 1 44.0558 1.3619 Z"
+      },
+      {
+        "key": "render",
+        "label": "Rendering",
+        "time": "0.082 s",
+        "percent": "1.5",
+        "path": "M 50 50 L 44.0558 1.3619 A 49 49 0 0 1 48.6577 1.0184 Z"
+      },
+      {
+        "key": "chunk",
+        "label": "Chunking",
+        "time": "0.024 s",
+        "percent": "0.4",
+        "path": "M 50 50 L 48.6577 1.0184 A 49 49 0 0 1 50.0000 1.0000 Z"
+      }
+    ],
+    "caption": "After fixed 32-row tiles",
+    "pdfs": 5,
+    "pages": 20,
+    "repeats_per_pdf": 5,
+    "mean_pdf_seconds": 5.492371553205885,
+    "collection_seconds": 27.461857766029425
+  },
+  "rendering": {
+    "label": "Processing time after rendering inside OCR workers",
+    "calls": 25,
+    "source_run": "40e811453ad54f72d35a",
+    "source_variant": "render_in_page_workers",
+    "stages": [
+      {
+        "key": "ocr",
+        "label": "Render + OCR",
+        "time": "5.09 s",
+        "percent": "97.1",
+        "path": "M 50 50 L 50.0000 1.0000 A 49 49 0 1 1 41.1128 1.8127 Z"
+      },
+      {
+        "key": "embed",
+        "label": "Embeddings",
+        "time": "0.127 s",
+        "percent": "2.4",
+        "path": "M 50 50 L 41.1128 1.8127 A 49 49 0 0 1 48.5299 1.0221 Z"
+      },
+      {
+        "key": "render",
+        "label": "PDF setup",
+        "time": "0.6 ms",
+        "percent": "<0.1",
+        "path": "M 50 50 L 48.5299 1.0221 A 49 49 0 0 1 48.5649 1.0210 Z"
+      },
+      {
+        "key": "chunk",
+        "label": "Chunking",
+        "time": "0.024 s",
+        "percent": "0.5",
+        "path": "M 50 50 L 48.5649 1.0210 A 49 49 0 0 1 50.0000 1.0000 Z"
+      }
+    ],
+    "caption": "After rendering inside OCR workers",
+    "pdfs": 5,
+    "pages": 20,
+    "repeats_per_pdf": 5,
+    "mean_pdf_seconds": 5.239892608798109,
+    "collection_seconds": 26.199463043990544
+  }
+}

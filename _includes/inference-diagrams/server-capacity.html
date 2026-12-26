@@ -1,0 +1,71 @@
+<!-- Adapted from https://nihal111.github.io/pdf-ocr-inference/#/doc/results/summary -->
+<figure class="change-sketch change-capacity" aria-label="The same eight regions on one GPU: four running and four waiting, compared with eight running and none waiting">
+  <div class="change-comparison">
+    <section class="change-lane">
+      <header>
+        <small>Before</small>
+        <h4>Limit: 4 regions at once</h4>
+      </header>
+      <div class="change-flow">
+        <div class="capacity-queue">
+          <div class="capacity-queue-label"><strong>Waiting to run</strong><span>4 regions</span></div>
+          <div class="capacity-queue-content">
+            <span class="change-chip waiting">R5</span>
+            <span class="change-chip waiting">R6</span>
+            <span class="change-chip waiting">R7</span>
+            <span class="change-chip waiting">R8</span>
+          </div>
+        </div>
+        <div class="capacity-entry">
+          <span>Next region enters when one finishes</span>
+          <svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+            <path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="capacity-gpu">
+          <strong>GPU</strong>
+          <small>Reading 4 regions</small>
+          <div class="capacity-running">
+            <span class="change-chip active">R1</span>
+            <span class="change-chip active">R2</span>
+            <span class="change-chip active">R3</span>
+            <span class="change-chip active">R4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="change-lane after">
+      <header>
+        <small>After</small>
+        <h4>Limit: 8 regions at once</h4>
+      </header>
+      <div class="change-flow">
+        <div class="capacity-queue">
+          <div class="capacity-queue-label"><strong>Waiting to run</strong><span>0 regions</span></div>
+          <div class="capacity-queue-content capacity-empty">No regions waiting</div>
+        </div>
+        <div class="capacity-entry">
+          <span>All eight regions can enter together</span>
+          <svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+            <path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="capacity-gpu">
+          <strong>GPU</strong>
+          <small>Reading 8 regions</small>
+          <div class="capacity-running">
+            <span class="change-chip active">R1</span>
+            <span class="change-chip active">R2</span>
+            <span class="change-chip active">R3</span>
+            <span class="change-chip active">R4</span>
+            <span class="change-chip active">R5</span>
+            <span class="change-chip active">R6</span>
+            <span class="change-chip active">R7</span>
+            <span class="change-chip active">R8</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+<figcaption>One GPU shown.</figcaption>
+</figure>

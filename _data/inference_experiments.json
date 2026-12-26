@@ -1,0 +1,74 @@
+{
+  "vllm_batch_4": {
+    "title": "Request batching",
+    "explanation": "Instead of reading one region at a time, each GPU could advance up to four transcriptions together. Like putting several pans on a station instead of using just one burner.",
+    "note": "Each page still sent all its regions to one GPU.",
+    "diagram": "inference-diagrams/region-batch.html"
+  },
+  "vllm_batch_4_all_gpus": {
+    "title": "Data parallel inference across GPUs",
+    "explanation": "Next, I let each page spread its regions across all four GPUs: up to sixteen submitted together, with four running on each. A complicated dish no longer left one station with all the work.",
+    "note": "Regions went to GPUs in turn—round-robin routing. Checking for a free slot came later.",
+    "diagram": "inference-diagrams/ocr-distribution.html"
+  },
+  "embed_bf16_b16": {
+    "title": "BF16 and batch tuning: lower precision, smaller batches",
+    "explanation": "BF16 stores numbers in 16 bits instead of FP32’s 32. I paired that lower precision with batches of 16 text chunks, down from 32. That combination was fastest in these tests.",
+    "note": "The vectors changed slightly but stayed within the required cosine similarity of 0.99 to the originals.",
+    "diagram": "inference-diagrams/embedding-precision.html"
+  },
+  "region_window_64": {
+    "title": "Submission-window tuning",
+    "explanation": "A page worker sent up to 16 regions, then waited for the entire group. One slow table could leave GPU slots empty while the next group waited. Raising the submission window to 64 kept more work ready to go.",
+    "note": "Each GPU still read at most four regions at once. The largest page had 52 regions, so all of it could fit in the new window.",
+    "diagram": "inference-diagrams/submission-window.html"
+  },
+  "combined_scheduling": {
+    "title": "Dynamic scheduling with a shared queue",
+    "explanation": "Each page worker had its own list of pages. A slow page held up everything behind it, even when another worker was free. I put the pending pages in a shared queue so the scheduler could hand the next one to whichever worker finished first.",
+    "note": "The worker still used its assigned GPU to find regions, then shared the reading across all four GPUs.",
+    "diagram": "inference-diagrams/page-scheduling.html"
+  },
+  "server_8_dynamic": {
+    "title": "Per-GPU concurrency limits",
+    "explanation": "With work queued, I raised the number of regions each GPU could read at once. I tried four, eight, and sixteen, timing the whole pipeline at each setting.",
+    "note": "Eight was fastest. Sixteen fit in memory but made the pipeline slower.",
+    "diagram": "inference-diagrams/server-capacity.html"
+  },
+  "server_8_compiled_embeddings": {
+    "title": "Kernel fusion: combine GPU operations",
+    "explanation": "Running the embedding model meant launching many small GPU operations. Compilation combined compatible operations and let later calls reuse the execution plan, cutting the number of launches.",
+    "note": "The OCR decoder already used compilation; this change applied it to the separate embedding model.",
+    "diagram": "inference-diagrams/embedding-compilation.html"
+  },
+  "server_8_ngram_gpu_4": {
+    "title": "N-gram speculation: guess four tokens, then check them",
+    "explanation": "The model keeps the matching guesses. At the first mismatch, it supplies its own token and discards the remaining guesses.",
+    "note": "",
+    "diagram": "inference-diagrams/speculation.html"
+  },
+  "available_gpu_8": {
+    "title": "Load balancing by available capacity",
+    "explanation": "Taking turns gave each GPU roughly the same number of regions, but a GPU stuck with long tables could still fall behind. I changed the dispatcher to choose a GPU with a free slot, letting faster-finishing GPUs take more work.",
+    "note": "The limit stayed at eight requests per GPU.",
+    "diagram": "inference-diagrams/region-admission.html"
+  },
+  "decoder_tiles_fixed32": {
+    "title": "Matrix tiling: use fixed 32-row blocks",
+    "explanation": "I reduced the decoder’s tile height from 128 to 32 rows. As an illustration, a 24-row input leaves 104 unused row positions in a 128-row tile, but only eight in a 32-row tile. The calculation stays the same; the blocks fit the work more closely.",
+    "note": "",
+    "diagram": "inference-diagrams/decoder-tiles.html"
+  },
+  "embedding_four_gpus": {
+    "title": "Data parallelism: spread embeddings across four GPUs",
+    "explanation": "GPU 0 had been doing all the embedding work. I put a copy of the model on each GPU and divided the chunks by token count, then gathered the vectors in their original order.",
+    "note": "More model copies meant more memory use and compilation at startup.",
+    "diagram": "inference-diagrams/embedding-distribution.html"
+  },
+  "render_in_page_workers": {
+    "title": "Data locality: render pages where they’ll be read",
+    "explanation": "The parent process used to render each page and send the full image to a page worker. I changed it to send just the PDF path and page number. The worker could render locally while others read their pages.",
+    "note": "The rendered pixels stayed identical, at 150 DPI.",
+    "diagram": "inference-diagrams/worker-rendering.html"
+  }
+}

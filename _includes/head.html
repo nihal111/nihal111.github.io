@@ -7,6 +7,10 @@
 	<meta name="description" content="{{ site.description | strip_html | truncatewords: 50 }}">
 
 	<link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}">
+	{% if page.inference_diagrams %}
+	<link rel="stylesheet" href="{{ '/css/inference-diagrams.css' | prepend: site.baseurl }}">
+	<script defer src="{{ '/js/inference-diagrams.js' | prepend: site.baseurl }}"></script>
+	{% endif %}
 	<link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

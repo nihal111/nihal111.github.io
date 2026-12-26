@@ -1,0 +1,154 @@
+{% comment %}
+Adapted from the four-stage diagram and OCR explanation at:
+https://nihal111.github.io/pdf-ocr-inference/#/doc/pages/pipeline
+{% endcomment %}
+<style>
+  .inference-pipeline {
+    --pipeline-accent: #22664f;
+    --pipeline-surface: #f0f7f4;
+    --pipeline-border: #bed7cc;
+    margin: 1.75rem 0 2rem;
+  }
+  [data-theme="dark"] .inference-pipeline {
+    --pipeline-accent: #9dd6bb;
+    --pipeline-surface: #23352e;
+    --pipeline-border: #3f5d4f;
+  }
+  .inference-pipeline .inference-pipeline-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .inference-pipeline-flow > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 14px 12px;
+    border: 1px solid var(--pipeline-border);
+    border-radius: 8px;
+    background: var(--pipeline-surface);
+    line-height: 1.5;
+  }
+  .inference-pipeline-connector {
+    position: absolute;
+    top: 50%;
+    right: -18px;
+    width: 14px;
+    height: 14px;
+    color: var(--pipeline-accent);
+    transform: translateY(-50%);
+  }
+  .inference-pipeline-step {
+    margin-bottom: 8px;
+    color: var(--pipeline-accent);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .inference-pipeline-flow strong {
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+  }
+  .inference-pipeline-output {
+    margin: 6px 0 14px;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+  }
+  .inference-pipeline-detail {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--pipeline-border);
+    color: var(--pipeline-accent);
+    font-size: 0.75rem;
+  }
+  .inference-pipeline-ocr {
+    margin-top: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    font-size: 0.875rem;
+  }
+  .inference-pipeline-ocr summary {
+    padding: 12px 14px;
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .inference-pipeline-ocr summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .inference-pipeline-ocr ol {
+    margin: 0;
+    padding: 0 18px 12px 34px;
+  }
+  .inference-pipeline-ocr li {
+    padding-left: 2px;
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .inference-pipeline-ocr li:last-child { margin-bottom: 0; }
+  @media (max-width: 620px) {
+    .inference-pipeline .inference-pipeline-flow {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .inference-pipeline-flow > li {
+      padding: 12px 16px;
+    }
+    .inference-pipeline-step { margin-bottom: 4px; }
+    .inference-pipeline-output { margin: 3px 0 8px; }
+    .inference-pipeline-detail { padding-top: 8px; }
+    .inference-pipeline-connector {
+      top: auto;
+      right: calc(50% - 7px);
+      bottom: -19px;
+      transform: rotate(90deg);
+    }
+  }
+</style>
+<figure class="inference-pipeline" aria-label="Document pipeline from PDF pages to searchable embeddings">
+  <ol class="inference-pipeline-flow" role="list">
+    <li>
+      <span class="inference-pipeline-step" aria-hidden="true">01</span>
+      <strong>Render</strong>
+      <span class="inference-pipeline-output">PDF → page images</span>
+      <span class="inference-pipeline-detail">One image per page</span>
+      <svg class="inference-pipeline-connector" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </li>
+    <li>
+      <span class="inference-pipeline-step" aria-hidden="true">02</span>
+      <strong>OCR</strong>
+      <span class="inference-pipeline-output">Images → formatted text</span>
+      <span class="inference-pipeline-detail">Read text, tables and formulas</span>
+      <svg class="inference-pipeline-connector" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </li>
+    <li>
+      <span class="inference-pipeline-step" aria-hidden="true">03</span>
+      <strong>Chunk</strong>
+      <span class="inference-pipeline-output">Text → smaller pieces</span>
+      <span class="inference-pipeline-detail">Keep headings and reading order</span>
+      <svg class="inference-pipeline-connector" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </li>
+    <li>
+      <span class="inference-pipeline-step" aria-hidden="true">04</span>
+      <strong>Embed</strong>
+      <span class="inference-pipeline-output">Text pieces → vectors</span>
+      <span class="inference-pipeline-detail">Represent meaning for search</span>
+    </li>
+  </ol>
+  <details class="inference-pipeline-ocr">
+    <summary>How OCR reads a page</summary>
+    <ol>
+      <li><strong>Find the regions.</strong> PP-DocLayoutV3 locates paragraphs, tables and formulas, and determines their reading order.</li>
+      <li><strong>Read each region.</strong> PaddleOCR-VL-1.6 turns each cropped image into text. vLLM runs the model on the GPU.</li>
+      <li><strong>Assemble the page.</strong> PaddleOCR combines the results into Markdown, preserving headings, lists and tables.</li>
+    </ol>
+  </details>
+</figure>

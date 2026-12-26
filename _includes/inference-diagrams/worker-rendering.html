@@ -1,0 +1,74 @@
+<!-- Adapted from https://nihal111.github.io/pdf-ocr-inference/#/doc/results/summary -->
+<figure class="change-sketch" aria-label="Render in the parent process compared with Render inside the page worker">
+<div class="change-comparison">
+<section class="change-lane">
+<header>
+<small>Before</small>
+<h4>Render in the parent process</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Parent process</strong>
+<small>Read PDF and render a page at 150 DPI</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node transfer">
+<strong>Full page image</strong>
+<small>Transfer rendered pixels to a page worker</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node model">
+<strong>OCR page worker</strong>
+<small>Detect layout and recognize regions</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Page text</strong>
+<small>Return for ordered assembly</small>
+</div>
+</div>
+</section>
+<section class="change-lane after">
+<header>
+<small>After</small>
+<h4>Render inside the page worker</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Parent process</strong>
+<small>Send PDF path and page number</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node model">
+<strong>OCR page worker</strong>
+<small>Render locally at 150 DPI</small>
+<div class="change-chips">
+<span class="change-chip ">Render</span>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-chips">
+<span class="change-chip active">Layout + OCR</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Page text</strong>
+<small>Return for the same ordered assembly</small>
+</div>
+</div>
+</section>
+</div>
+<figcaption>One of four page workers shown.</figcaption>
+</figure>

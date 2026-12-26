@@ -1,0 +1,163 @@
+<!-- Adapted from https://nihal111.github.io/pdf-ocr-inference/#/doc/results/summary -->
+<figure class="change-sketch" aria-label="FP32 · batch of 32 chunks compared with BF16 · batch of 16 chunks">
+<div class="change-comparison">
+<section class="change-lane">
+<header>
+<small>Before</small>
+<h4>FP32 · batch of 32 chunks</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>32 text chunks per batch</strong>
+<small>Each square represents one chunk</small>
+<div class="change-blocks" role="img" aria-label="32 chunks">
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node model">
+<strong>Qwen3 embedding model</strong>
+<small>32-bit numerical representation</small>
+<div class="change-precision">
+<span style="width:100%">32 bits</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Embedding vectors</strong>
+<small>Reference precision</small>
+</div>
+</div>
+</section>
+<section class="change-lane after">
+<header>
+<small>After</small>
+<h4>BF16 · batch of 16 chunks</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>16 text chunks per batch</strong>
+<small>The same chunks in smaller batches</small>
+<div class="change-blocks" role="img" aria-label="16 chunks">
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+<span class="active">
+</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node model">
+<strong>Qwen3 embedding model</strong>
+<small>16-bit numerical representation</small>
+<div class="change-precision">
+<span style="width:50%">16 bits</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Embedding vectors</strong>
+<small>Cosine similarity checked against references</small>
+</div>
+</div>
+</section>
+</div>
+</figure>

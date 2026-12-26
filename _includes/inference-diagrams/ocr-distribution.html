@@ -1,0 +1,55 @@
+{% assign routing_pages = 'A,B,C,D' | split: ',' %}
+{% assign routing_counts = '16,4,4,4' | split: ',' %}
+<figure class="change-sketch region-routing" aria-label="Four GPUs processing four pages, before and after distributing regions instead of whole pages">
+  <div class="routing-example">
+    <strong>The same four pages in both setups</strong>
+    <div class="routing-pages">
+      {% for page in routing_pages %}
+      <span class="route-page-{{ page | downcase }}"><i aria-hidden="true"></i>Page {{ page }} · {{ routing_counts[forloop.index0] }} regions</span>
+      {% endfor %}
+    </div>
+    <small>Illustrative workload: one large page and three smaller ones.</small>
+  </div>
+  <div class="change-comparison">
+    <section class="change-lane">
+      <header>
+        <small>After step 1 · Batching</small>
+        <h4>Each GPU gets its own page</h4>
+      </header>
+      <div class="routing-queues">
+        {% for gpu in (0..3) %}
+        {% assign page = routing_pages[gpu] %}
+        {% assign count = routing_counts[gpu] | plus: 0 %}
+        <div class="routing-queue">
+          <div class="routing-label"><strong>GPU {{ gpu }}</strong><span>{{ count }} regions</span></div>
+          <div class="routing-blocks" aria-hidden="true">
+            {% for region in (1..count) %}<span class="route-page-{{ page | downcase }}"></span>{% endfor %}
+          </div>
+          <small>All from page {{ page }}</small>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="routing-takeaway">All four GPUs have work, but page A’s entire backlog belongs to GPU 0.</p>
+    </section>
+    <section class="change-lane">
+      <header>
+        <small>After step 2 · Batching + distribution</small>
+        <h4>Each page uses all four GPUs</h4>
+      </header>
+      <div class="routing-queues">
+        {% for gpu in (0..3) %}
+        <div class="routing-queue">
+          <div class="routing-label"><strong>GPU {{ gpu }}</strong><span>7 regions</span></div>
+          <div class="routing-blocks" aria-hidden="true">
+            {% for region in (1..4) %}<span class="route-page-a"></span>{% endfor %}
+            <span class="route-page-b"></span><span class="route-page-c"></span><span class="route-page-d"></span>
+          </div>
+          <small>4 from A + 1 each from B, C, D</small>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="routing-takeaway">Page A’s backlog is spread across the same four GPUs, alongside work from the other pages.</p>
+    </section>
+  </div>
+<figcaption>Each block is a region, queued or running. At most four run per GPU; equal region counts don’t guarantee equal work.</figcaption>
+</figure>

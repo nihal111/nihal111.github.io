@@ -1,0 +1,27 @@
+{% assign timing = site.data.inference_timings[include.variant] %}
+<figure class="inference-timing" aria-label="{{ timing.label | escape }}">
+  <div class="timing-breakdown">
+    <svg class="timing-pie" viewBox="0 0 100 100" width="88" height="88" aria-hidden="true" focusable="false" shape-rendering="geometricPrecision">
+      {% for stage in timing.stages %}
+      <path fill="var(--timing-{{ stage.key }})" d="{{ stage.path }}"/>
+      {% endfor %}
+    </svg>
+    <dl class="timing-legend">
+      {% for stage in timing.stages %}
+      <dt class="timing-{{ stage.key }}">{{ stage.label }}</dt><dd>{{ stage.time }} <span>· {{ stage.percent | escape }}%</span></dd>
+      {% endfor %}
+    </dl>
+  </div>
+  <div class="timing-totals" aria-label="End-to-end processing time">
+    <div class="timing-total">
+      <span>Mean per PDF</span>
+      <strong>{{ timing.mean_pdf_seconds | round: 1 }} s</strong>
+    </div>
+    <div class="timing-total">
+      <span>All {{ timing.pdfs }} PDFs</span>
+      <strong>{{ timing.collection_seconds | round: 1 }} s</strong>
+      <small>{{ timing.pages }} pages · sequential</small>
+    </div>
+  </div>
+  <figcaption>{% if timing.caption %}<strong>{{ timing.caption | escape }}</strong>{% endif %}Average stage times per PDF</figcaption>
+</figure>

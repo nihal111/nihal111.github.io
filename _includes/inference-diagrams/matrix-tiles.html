@@ -1,0 +1,32 @@
+<figure class="matrix-tiling-intro" aria-labelledby="matrix-tiling-caption">
+  <p class="matrix-output-label">Same output: 24 token rows × 1,024 columns</p>
+  <div class="matrix-output-scroll" role="region" aria-label="The whole output matrix covered by 128-row tiles and by 32-row tiles" tabindex="0">
+    <div class="matrix-layouts">
+      {% assign tile_heights = "128,32" | split: "," %}
+      {% for tile_height in tile_heights %}
+      {% assign unused_rows = tile_height | minus: 24 %}
+      <section class="matrix-layout" aria-labelledby="matrix-layout-{{ tile_height }}-title">
+        <header class="matrix-layout-header">
+          <h4 id="matrix-layout-{{ tile_height }}-title">{{ tile_height }}-row tiles</h4>
+          <p>8 tiles · 128 columns each</p>
+        </header>
+        <ol class="matrix-output-tiles" style="--matrix-tile-rows: {{ tile_height }}">
+          {% for tile in (1..8) %}
+          {% assign first_column = forloop.index0 | times: 128 | plus: 1 %}
+          {% assign last_column = forloop.index | times: 128 %}
+          <li aria-label="Tile {{ tile }}: output columns {{ first_column }} to {{ last_column }}, with 24 useful rows and {{ unused_rows }} unused row positions">
+            <span class="matrix-tile-active"><strong>Tile {{ tile }}</strong><small>{{ first_column }}–{{ last_column }}</small></span>
+            <span class="matrix-tile-unused" aria-hidden="true"></span>
+          </li>
+          {% endfor %}
+        </ol>
+        <div class="matrix-tile-legend">
+          <span class="matrix-active-key">24 useful rows per tile</span>
+          <span class="matrix-unused-key">{{ unused_rows }} unused row positions per tile</span>
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+  <figcaption id="matrix-tiling-caption">Each outlined block is one tile; the numbers inside identify its output columns. Both views use the same scale. Dimensions are illustrative.</figcaption>
+</figure>

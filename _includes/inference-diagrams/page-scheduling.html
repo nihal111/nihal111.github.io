@@ -1,0 +1,88 @@
+<!-- Adapted from https://nihal111.github.io/pdf-ocr-inference/#/doc/results/summary -->
+<figure class="change-sketch" aria-label="Separate page assignments compared with a shared queue of pages">
+<div class="change-comparison">
+<section class="change-lane">
+<header>
+<small>Before</small>
+<h4>Separate page assignments</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Page 5 is next</strong>
+<small>Fixed assignment sends it to worker 0</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-workers">
+<div class="change-worker ">
+<strong>Page worker 0</strong>
+<span>Page 1 · still busy</span>
+<em class="waiting">Page 5 waits here</em>
+</div>
+<div class="change-worker ">
+<strong>Page worker 1</strong>
+<span>Page 2 · finished</span>
+<em class="waiting">Free</em>
+</div>
+<div class="change-worker ">
+<strong>Page worker 2</strong>
+<span>Page 3 · busy</span>
+</div>
+<div class="change-worker ">
+<strong>Page worker 3</strong>
+<span>Page 4 · busy</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Page 5 waits behind page 1</strong>
+<small>A free worker cannot take it</small>
+</div>
+</div>
+</section>
+<section class="change-lane after">
+<header>
+<small>After</small>
+<h4>Shared queue of pages</h4>
+</header>
+<div class="change-flow">
+<div class="change-node ">
+<strong>Page 5 waits in the shared queue</strong>
+<small>The scheduler sends it to the next free worker</small>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-workers">
+<div class="change-worker ">
+<strong>Page worker 0</strong>
+<span>Page 1 · still busy</span>
+</div>
+<div class="change-worker selected">
+<strong>Page worker 1</strong>
+<span>Page 2 · finished</span>
+<em class="ready">Start page 5</em>
+</div>
+<div class="change-worker ">
+<strong>Page worker 2</strong>
+<span>Page 3 · busy</span>
+</div>
+<div class="change-worker ">
+<strong>Page worker 3</strong>
+<span>Page 4 · busy</span>
+</div>
+</div>
+<svg class="change-arrow" viewBox="0 0 24 28" aria-hidden="true">
+<path d="M12 2v21m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="change-node ">
+<strong>Restore page order</strong>
+<small>Assemble pages 1, 2, 3, 4, 5 after processing</small>
+</div>
+</div>
+</section>
+</div>
+</figure>
